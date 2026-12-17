@@ -1,0 +1,20 @@
+exact intervals 64 1/10 None depths [1, 0]
+exact intervals 64 1/10 1/20 depths [1, 0]
+exact intervals 65 1/10 None depths [1, 0]
+exact intervals 65 1/10 1/20 depths [1, 0]
+sampled 64 0.1 None mean error < 1e-13, max sampled ratio 1.00004715
+sampled 64 0.0001 0.01 mean error < 1e-13, max sampled ratio 1.00000003
+sampled 64 0.5 1.0 mean error < 1e-13, max sampled ratio 1.00014981
+sampled 65 0.1 None mean error < 1e-13, max sampled ratio 1.00004162
+sampled 65 0.0001 0.01 mean error < 1e-13, max sampled ratio 1.00000003
+sampled 65 0.5 1.0 mean error < 1e-13, max sampled ratio 1.00014548
+sampled 121 0.1 None mean error < 1e-13, max sampled ratio 1.00004318
+sampled 121 0.0001 0.01 mean error < 1e-13, max sampled ratio 1.00000003
+sampled 121 0.5 1.0 mean error < 1e-13, max sampled ratio 1.00014558
+sampled 256 0.1 None mean error < 1e-13, max sampled ratio 1.00004047
+sampled 256 0.0001 0.01 mean error < 1e-13, max sampled ratio 1.00000003
+sampled 256 0.5 1.0 mean error < 1e-13, max sampled ratio 1.00014676
+sampled 513 0.1 None mean error < 1e-13, max sampled ratio 1.00003418
+sampled 513 0.0001 0.01 mean error < 1e-13, max sampled ratio 1.00000003
+sampled 513 0.5 1.0 mean error < 1e-13, max sampled ratio 1.00014575
+raw paths matched conditional decomposition

@@ -1,0 +1,334 @@
+Research article
++ How many rollouts can a standardized binary update spare?
+* Exact mean preservation, bounded weights and the cost of uniform variance control
+## Abstract
+A smaller group of answers gives a trainer room for more prompts. It also changes the expected update, especially on prompts that rarely yield a correct answer. We ask how much of the original group can be omitted if its expected update must be preserved at every success probability. The group size is chosen independently before sampling, the reward is binary, and variance times expected sample count may increase by a prescribed factor in every score direction.
+For a reference group of size G, a cap at the largest attainable contrast permits savings of order √G at any fixed positive variance tolerance. A headroom of order 1/G already permits linear savings. We obtain matching bounds throughout the transition, including a logarithmic advantage from using several short sizes. We also determine the joint rate when both the variance tolerance and the headroom tend to zero. The results concern a single frozen-policy estimator. They imply no ordering of final model accuracies.
+## 1   Why the upper limit matters
+A group with no reward variation contributes zero to the update considered here. A smaller group makes this event more likely. One might compensate by increasing the weight on the mixed groups that remain. Near a half-correct full group, there is very little room to do so. In fact, exact agreement in expectation over all prompt difficulties forces agreement conditional on every full count.
+Here is the obstruction. Imagine drawing a full group but revealing only a prefix. If the full count is balanced and its weight reaches the cap, every compatible prefix must receive the maximum weight. A prefix missing r answers can hide a count imbalance of order r. When r greatly exceeds √G, the estimator keeps reporting the peak on prompts where the full update is detectably smaller. The difference costs variance.
+With a little headroom, very unlikely completions can be treated differently. The relevant width changes from r to roughly √(rL), where L measures the logarithm of inverse headroom after scaling. Different widths use the variance allowance at different success probabilities. Combining them yields a larger saving than a single short size can achieve.
+## Scope
+This is a constrained estimation problem motivated by group relative policy optimization (GRPO). Preserving a particular finite-group objective is a design choice. The analysis also describes ways to relax it and a setting in which preserving that objective gives the wrong ranking for a downstream decision.
+---
+Model
+# 2   The experiment and the result
+Fix a prompt and a policy. Each response produces an independent copy of (Y,S), where Y is Bernoulli with unknown parameter p and S is a scalar score with finite second moment. It can be a projection of the sequence log-probability gradient. Translation of S changes no contrast, so centering it is harmless. Require the guarantees for all such laws. On j successes in n draws, D is the success-class sample mean of S minus its failure-class mean. Set D to zero on pure groups.
+@ h(x) = 2√(x(1−x)),       h_{n}(j) = h(j/n),       X_{G} = h_{G}(K)D_{G}/2.
+The reference uses G ≥ 2 draws with K successes. The formula follows by averaging scores times the centered reward divided by the within-group population standard deviation. Each class has total absolute coefficient √(K(G−K))/G. There is no stabilizer or clipping. Choose 2 ≤ N ≤ G independently of responses, prompt and p. Write J for observed successes, W = w(N,J), X = WD/2 and c = E N. The table satisfies 0 ≤ w ≤ B and vanishes at both ends of each row. Extra independent randomization can be averaged out conditional on the cell.
+@ E X = E X_{G},             c Var X ≤ (1+η) G Var X_{G}.                            (1)
+Let S_{G}(η,B) be the maximum G−c under (1), using the cap itself as second argument. Compactness gives attainment. The question with headroom δ above one has B = 1+δ. Let H be the largest h_{G}(k), equal to 1 for even G and √(1−G^{−2}) for odd G. Set Δ = B−H ≥ 0.
+## Theorem 1   The cap transition
+For every fixed η > 0, uniformly over Δ ≥ 0 as G grows, put L = 1+max(0, log(1/(GΔ))) for Δ > 0 and L = ∞ otherwise. Interpret the second term below as zero at infinity. All logarithms are natural.
+@ S_{G}(η,B)  ≍  √G + G log(1+L)/L.                                             (2)
+Constants may depend on η. If at most one size below G has positive mass, the corresponding answer is of order √G + G/L. Thus for odd G with B = 1 the order in (2) is G log log G / log G. A uniformly positive fraction is possible exactly when GΔ is bounded away from zero along the sequence.
+## Theorem 2   Shrinking the tolerance
+Uniformly for all sufficiently large G and 0 < η ≤ 1, with absolute constants,
+@ S_{G}(η,H)  ≍  min(ηG, η^{1/5} √G).                                             (3)
+With η = 0 no saving is possible at any cap. These order results do not specify optimal constants. Below, ≲ and ≍ suppress an upper constant and two comparison constants, respectively.
+## Joint law
+Theorem 4 gives a uniform result in η and Δ. Up to constants one sums the three terms below and truncates the sum at ηG for 0 < η ≤ 1. Restricting the rule to one short size removes the third term.
+@ η^{1/5}√G,                η^{2/5}G/L,                ηG log(1+L)/L.
+---
+Reduction
+# 3   What exactness forces
+Couple the rule to a full sample by retaining the first N observations. Conditional on K = k and N = n the probability of J = j is
+@ A_{n,k}(j) = C(k,j) C(G−k,n−j) / C(G,n),
+where C denotes a binomial coefficient and illegal choices have zero mass. Write q_{n} = Pr(N=n), T = h_{G}(K), and V = Var T. Throughout, use zero for a quotient with zero numerator and absent class. The conditional mean gap of the scores is d and the two conditional variances are v_{1}, v_{0}. For 0 < p < 1, independence within the classes gives
+@ 2 E X = d E W,      4 Var X = d² Var W + v_{1} E[W²/J] + v_{0} E[W²/(N−J)].       (4)
+Each coefficient can be tested in isolation, including by bounded scores. The endpoints p = 0,1 give zero updates. Thus (1) is equivalent to three variance comparisons and
+@ E[W | K=k] = ∑_{n} q_{n} ∑_{j} A_{n,k}(j) w(n,j) = h_{G}(k)      (0 ≤ k ≤ G).              (5)
+Indeed, after division by (1−p)^{G}, equality of the means with d = 1 is a polynomial identity in p/(1−p). Conversely average (5). In particular,
+@ Var W = V + E[(W−T)²].                                                        (6)
+This is the conditioning argument behind the lower bounds on cost. It concerns the contrast weight. It would be incorrect to ignore the class noises in (4) when certifying a construction.
+## A finite obstruction from rare successes
+The row k = 1 gives E[N w(N,1)] = 2√(G−1), hence c ≥ 2√(G−1)/B. Even if we allow relative mean error ε in [0,1], taking p down to zero gives the same left side at least (1−ε)2√(G−1). Divide the failure-noise comparison by p and pass to zero. Only J = 1 survives. Cauchy–Schwarz gives
+@ c E[N w(N,1)²/(N−1)] ≤ 4(1+η),
+@ c (1−ε)² (G−1) ≤ (1+η) E[N(N−1)].                                        (7)
+The second line follows by factoring Nw as √(N(N−1)) times √(N/(N−1)) w. A deterministic reduction to n requires n−1 ≥ (1−ε)²(G−1)/(1+η). At exact means, E[N(G−N)] ≤ η c(G−1)/(1+η), which proves the zero-tolerance claim. For the gap and success-noise tests the corresponding leading term on the left of the first line is c E[N w(N,1)²], with right side 4(1+η)(G−1). Interchange classes at p near one.
+## Rounding the weights
+If each weight changes by at most τ times itself, with τ < 1, the relative contrast-mean error is at most τ. Both class ratios increase by at most a factor (1+τ)². For the gap ratio, the centered L² triangle inequality bounds its new square root by
+@ √(1+η) + τ √(1+η+4G²).
+Indeed (c/G) E W² ≤ (1+η)V + (E T)² and (E T)² ≤ 4b ≤ 4G²V by Section 4. Rounding downward preserves the cap. This estimate assumes a bound on final weight errors and exact averaging. It does not certify intermediate arithmetic or low-precision model scores.
+---
+Local estimates
+# 4   A uniform variance scale
+Write b = p(1−p), d_{0} = |1−2p| and D_{0} = d_{0}² + 1/G. The symbol d_{0} always describes difficulty, independently of the score gap d. With absolute constants and G ≥ 2,
+@ V ≍ min(b, 1/G) D_{0}.                                                        (8)
+In particular the variance at the center is of order G^{−2}. A global Lipschitz estimate that gives only order 1/G there would miss the main effect.
+## Upper estimate
+Let x = K/G. For d_{0} ≤ 1/2, rationalizing the square roots gives
+@ |h(x)−h(p)| ≤ C |x−p| (d_{0} + |x−p|).
+The second and fourth central moments of x are b/G and 3b²/G² + b(1−6b)/G³, by expansion of a centered independent sum. For d_{0} > 1/2, use the denominator h(p) to bound the squared difference by C(x−p)²/b. Also E T² ≤ 4b. This proves the upper estimate, including the region Gp ≪ 1 by continuity at the endpoint. In particular for d_{0} ≤ 1/2 the mean square about h(p) is at most C D_{0}/G.
+## Lower estimate
+Let Z = K−Gp. Expanding x(1−x) in the independent centered Bernoulli variables, the linear coefficient is (G−1)(1−2p)/G² and the unordered pair coefficient is −2/G². Different centered products are orthogonal. Thus
+@ Var(T²) = 16[(G−1)² b d_{0}²/G³ + 2(G−1)b²/G³].
+Since T lies in [0,1], Var(T²) ≤ 4V by independent copies. This suffices for d_{0} ≤ 1/2. Elsewhere symmetry allows p ≤ 1/4. The linear term gives
+@ |Cov(T²,K)| = 4(G−1)b d_{0}/G ≳ p.
+Write the covariance as E[(T−E T)(T+E T) Z]. By T² ≤ 4K/G and E Z³ = Gb(1−2p), we have E[(T+E T)² Z²] ≲ p(1+Gp). Cauchy–Schwarz proves V ≳ p/(1+Gp), completing (8).
+## The class terms
+For a fixed group n, J binomial with n trials,
+@ E[h_{n}(J)²/J] = 4(1−p)[1−(1−p)^{n−1}]/n.                                (9)
+Sum the contribution 4(n−J)/n² over J ≥ 1. The other class follows by reflection. These simple expressions will allow a repair that need not match the two conditional variances separately at each full count.
+---
+All sampling laws
+# 5   Why large omissions must be rare
+## The mean cost is at least a constant fraction of G
+For fixed η this holds even without an upper cap. Let μ(p) = E T. Concavity and 1−h(x) ≤ (1−2x)² give μ(1/2) ≥ 1−1/G and μ(p) ≤ h(p). Choose p with 1−2p = 1/(2√c). Then μ(1/2)−μ(p) ≥ 1/(8c)−1/G. By (1), (4) and (8),
+@ Var_{1/2} W ≲ 1/(cG),                Var_{p} W ≲ 1/c².
+Here and in this section constants can depend on η. On N ≤ M c, the conditional likelihood ratio from fair labels to p has second moment (1+1/(4c))^{N} ≤ exp(M/4) under the fair law. Thus the restricted expectation under p of |W−μ(1/2)| is at most C exp(M/8)/√(cG). On the complementary event, of probability at most 1/M, the restricted expectation of |W−μ(p)| is at most C/(c√M). Splitting the difference of means, we obtain
+@ (1−1/M) (1/(8c)−1/G) ≤ C exp(M/8)/√(cG) + C/(c√M).
+Choose M a sufficiently large constant, then multiply by c. This proves c ≳ G. The argument uses independence of N and the labels.
+## Comparing a local test to the peak row
+Put R = G−N and choose an integer r ≤ G. For 1 ≤ t ≤ r/(16√G), take 1−2p = t/√G. Under p the mean deficit B−μ(p) is at least c_{0} t²/G for G large, by concavity and 1−H ≤ 1/G². The weight variance is at most C t²/G². Let E be the event R ≥ r and |J−Np| ≤ √G. Its probability is at least three quarters of Pr(R ≥ r), by the conditional second moment.
+Let U denote the law of (N,J) conditional on K = k_{0} = floor(G/2). On E,
+@ Pr_{p}(N=n,J=j) ≤ C exp(C t² G/r) U(n,j).                                  (10)
+To see this, divide both masses by the corresponding unconditional fair law. The numerator ratio is at most exp(C t²) by log(1+u) ≤ u and |2j−n| ≤ (t+2)√G. The denominator ratio is the fair binomial point probability at k_{0}−j in R trials divided by that at k_{0} in G trials. The distance of k_{0}−j from R/2 is at most (t+3)√G/2 ≤ R/4. Stirling’s bounds give a numerator at least c_{1} R^{−1/2} exp(−C t² G/R) and denominator at most C G^{−1/2}. Indeed on [1/4,3/4] binary relative entropy to 1/2 is bounded by a constant times squared distance by Taylor’s formula. This proves (10), including support.
+---
+Tail integration
+# 6   The upper half of Theorem 1
+Let f = B−W ≥ 0 and m = E_{p} f. Pointwise m² ≤ (f−m)² + 2mf. Integrate on E and use (5), which gives E_{U} f = Δ. With the variance bound and (10),
+@ Pr(R ≥ r) ≲ t^{−2} [1 + GΔ exp(C t² G/r)].                                   (11)
+For Δ = 0 only support matters. One can use the same calculation with the compatible prefixes alone. When Δ > 0 and GΔ ≥ 1 the claimed upper bound is trivial. Otherwise choose
+@ t² = c_{2} min(r²/G, rL/G)
+with a small absolute c_{2}, dropping the second term for L = ∞. When this is less than one use probability at most one. In all cases, with a suitable constant,
+@ Pr(R ≥ r) ≤ min(1, C G/r² + C G/(rL)).                                     (12)
+Summing the first truncated bound costs O(√G). For the second, use one up to G/L, then the harmonic sum through G. When L > G start at one. This gives O(G log(1+L)/L). The total is an upper bound on E R for every law, since E R is the sum of the positive integer tails. If the only nonzero omission is r, then E R = r Pr(R ≥ r) ≲ √G + G/L directly.
+## What happens at zero headroom
+At either peak count all compatible cells of positive sampling mass are forced to have W = H. Compatibility with at least one such row amounts to
+@ |2j−n| ≤ G−n + (G mod 2).
+In particular every supported n is greater than ceil(G/2), since a pure prefix cannot have positive weight. For B below H, (5) is infeasible. For odd G with B = 1, the peak deficit equals 1/(G²(1+H)), so L = log G + O(1). Simply replacing the odd peak by one in the proof would lose a growing factor.
+## A second derivation of the strict bound
+For even G write F = G(1−W), x = (2J−N)/√G and take the tests 1−2p = t/√G at integer t from 1 to floor(√G/2). Set a = G(1−h(p)) ≥ t²/2. The centered second moment of x is understood conditionally on N, so E[(x+Nt/G)²] ≤ 1. By the local estimate and (1), E[(F−a)²] ≲ t². On R ≥ 2t√G either |x| ≤ 2t forces F = 0, or |x+Nt/G| ≥ t. Consequently the tail costs O(1/t²). Sum over blocks of width 2√G. This argument is implemented in the finite-law Lean theorem strictCeiling. It avoids a binomial likelihood bound entirely.
+---
+Construction
+# 7   Recovering every full-count coefficient
+Choose short branches n = G−r ≥ 3G/4 with total probability Q ≤ 1/4. Their weights u_{r}(j) will equal H on a central band |2j−n| ≤ w_{r} and h_{n}(j) elsewhere. Use widths at least two and less than n, so that u ≤ H even for odd G. In this section expressions under a short branch use the prefix coupling of Section 3. Let
+@ A(k) = ∑_{r} q_{G−r} E[u_{r}(J) | K=k, N=G−r],         z(k) = (h_{G}(k)−A(k))/(1−Q).
+Use z when N = G. This enforces (5) exactly. Our widths are at most n/2 for large G, so u ≤ 2h_{n}. By concavity, A(k) ≤ 2Q h_{G}(k). Thus z is nonnegative and endpoints vanish. The remaining cap test is precisely
+@ ∑_{r} q_{G−r} E[B−u_{r} | k,n] ≤ B−h_{G}(k).                                    (13)
+On each full count the short cells have total mass Q. Cauchy–Schwarz bounds the square of their summed deviation from h_{G}(k) by Q times their summed squared deviation. The mean-zero correction on the long branch therefore gives
+@ E[(W−T)²] ≤ (1−Q)^{−1} ∑_{r} q_{G−r} E[(u_{r}−T)² | N=G−r].                     (14)
+Equations (6) and (14) allow us to allocate variance among branches. The class terms for fixed η are simpler. By (9), u ≤ 2h_{n} and z ≤ h_{G}/(1−Q), each class second moment divided by its reference is at most
+@ 1/(1−Q) + (16/3) Q.
+It suffices to make Q small in terms of η. These bounds even allow us to discard the favorable cost factor c/G.
+## A cap estimate valid across scales
+Write a = 2k−G and Y = 2J−n in this paragraph. Given k and n, E Y = na/G and Var Y ≤ 2r by sampling without replacement. The inequalities 1−h_{n}(j) ≤ (2j−n)²/n² and H−h_{G}(k) ≳ a²/G² off the peak show that for |a| ≥ 2√r,
+@ E[H−u_{r} | k,n] ≤ C (H−h_{G}(k)).
+At a nonpeak this last lower comparison follows from H²−h_{G}(k)² = (a²−(G mod 2))/G². A width 2r works for all counts without any slack. Indeed if |a| ≤ r then |Y| ≤ 2r deterministically, and for |a| > r the same second-moment argument applies since a² ≥ r. This also covers r = 1.
+---
+Several sizes
+# 8   A scale for each range of difficulties
+For positive Δ put w_{r} = 8√(rL). When |a| < 2√r, apply Hoeffding’s inequality without replacement [8] to the r omitted signs. The deviation of Y from its conditional mean has tail at most 2 exp(−z²/(2r)) at distance z. Integrating the squared tail beyond w_{r} gives
+@ E[H−u_{r} | k,n] ≤ C r (1+L) exp(−8L) / G² ≤ C Δ.
+Indeed for y ≥ w_{r} the tail of |Y| is at most 2 exp(−y²/(4r)), and the boundary term is w_{r}² Pr(|Y| > w_{r}). The last inequality uses r ≤ G and GΔ ≥ exp(1−L). Together with Section 7 this proves (13) for sufficiently small Q independent of G and L.
+## Choosing the branches
+The strict construction of Section 10 below supplies Ω_{η}(√G) with one short size. For L > G^{3/4} this already suffices, since log(1+L)/L is decreasing. Suppose 1 ≤ L ≤ G^{3/4}. For powers s = 1,2,4,… with s ≤ max(1,L/16), take
+@ r_{s} = ceil(Gs/(16L)),          Pr(R=r_{s}) = β/s,          w(r_{s}) = 8√(r_{s}L).
+For all sufficiently large G these are distinct omissions, 1 ≤ r_{s} ≤ G/4, with w(r_{s}) ≤ n/2. The total mass is at most 2β. The number of branches is comparable to log(1+L), and each saves at least βG/(16L) in expectation. Keeping only s = 1 proves the desired single-size lower estimate as well.
+## Paying for the central bands
+By (8), Var h_{n}(J) ≍ V. We need an estimate of disagreement on the same sample. The stronger deletion estimate in Section 9 gives E[(h_{n}(J)−T)²] ≲ V. If p is in [1/4,3/4], write x = 1+G(1−2p)². For each s,
+@ E[(u(r_{s},J)−h_{n}(J))²] ≤ C G^{−2} min(s², x²).
+The first bound follows from the band width and 1−h_{n} ≤ Y²/n², the second from E Y^{4} ≲ G² x². The sum of min(s²,x²)/s over these powers is at most 6x, by summing on either side of x or telescoping 6[sx/(s+x)] between successive scales. Outside that p interval, the bands have width o(G) uniformly. For p < 1/4 their probability is at most C p G exp(−c_{3}G), by specifying one success and applying a binomial tail bound to the other draws. Reflect for p > 3/4. Thus in all cases the weighted sum in (14) is O(βV). A sufficiently small β depending only on η proves Theorem 1.
+---
+Coupling
+# 9   Deletion and a short central band
+The following estimates refine the construction when η can be very small. For 1 ≤ r ≤ G/4 and n = G−r, let y = J/n and x = K/G. Under prefix coupling,
+@ E[(h(y)−h(x))²] ≲ (r/G) V.                                                   (15)
+To prove this, condition on K. We have E[y|K] = x and Var(y|K) = r x(1−x)/(n(G−1)). Also E[(y−x)^{4}|K] ≤ C r²/G^{4} by the omitted-sample tail bound. For x in [1/4,3/4] rationalization as in Section 4 bounds the conditional squared difference by
+@ C [ (1−2x)² r/G² + r²/G^{4} ].
+For other mixed counts the denominator h(x) gives a bound C r/G². Pure counts incur zero error. The probability of x outside [1/4,3/4] is at most 4 E(1−2x)² ≲ D_{0}. Averaging gives C r D_{0}/G². Alternatively for every mixed x use C r/G² and the mixed probability at most 2Gb. Taking the better bound gives (15) by (8), since when b < 1/G, D_{0} is bounded below for large G.
+## The cost of a narrow plateau
+Now assume 1 ≤ r ≤ √G and set the width to 2r. Then
+@ E[(u_{r}−h(y))²] ≲ (r/√G)^{5} V.                                                 (16)
+The height change on the band is at most C(r/G)². When p is in [1/4,3/4], its probability is at most C r/√G by the binomial point bound from Stirling. Here V ≳ G^{−2}. For p < 1/4 the probability is bounded by C p G exp(−c_{3}G) as before, which gives the same result even for r = 1 and arbitrarily small p. Reflect for p > 3/4. The fifth power reflects four powers from the squared height change and one from the fraction of the distribution affected.
+## A cheap alternative when bias is acceptable
+For an ordinary fixed group n, concavity gives E h(y) ≤ E T. Conversely J(n−J) ≤ K(G−K), so its square root is at least J(n−J)/√(K(G−K)) on mixed full groups. Taking conditional expectations via the inclusion probability of a pair gives
+@ (n−1)/(G−1) ≤ E h(y) / E T ≤ 1          (0 < p < 1).
+The two class terms improve after cost scaling by (9). The gap variance ratio after cost scaling is at most (1+C√(r/G))² by (15) and the triangle inequality for centered variables. Thus for any fixed positive relative bias and variance allowances a deterministic reduction by a sufficiently small fixed fraction already works. Its mean ratio tends to √((n−1)/(G−1)) as p tends to zero. A common learning rate cannot generally fix the whole curve, since as n/G tends to a fixed fraction below one the ratio at p = 1/2 tends to one.
+---
+Uniform tolerance
+# 10   A construction at the exact peak
+Use just one short size, probability q ≤ 1/4, 1 ≤ r ≤ √G and width 2r. The cap holds for q sufficiently small by Section 7. By (14) through (16) the relative gap variance increase is at most
+@ C q [r/G + (r/√G)^{5}].                                                        (17)
+It is essential to bound the two class terms more sharply than O(q). We give the positive-class calculation. Condition on a mixed full count k and the short branch. Write T = h_{G}(k), b = n/G, a = J/k, e = (n−J)/(G−k). Thus E a = E e = b and the fractions lie in [0,1]. For J > 0,
+@ (h_{n}(J)−aT)²/J = (T²/k) (√e/b−√a)².
+For J = 0, the left side is zero and the right is nonnegative. The last squared factor is bounded by 6[(1−e)+(1−b)+(1−a)] by splitting √e−b√a at 1 and b. Its expectation is O(r/G). Replacing h_{n} by u_{r} preserves the order. Indeed on the band J is of order G, the existence of this prefix forces |2k−G| ≤ 3r, and the change in weight is at most C(r/G)². Therefore
+@ E[(u_{r}−aT)²/J | k,n] ≲ (r/G) T²/k.
+For the full repair branch z−T = q(T−E[u_{r}|k,n])/(1−q). Since J ≤ k and E[(1−a)²] ≤ r/G, the last display and Jensen give (z−T)²/k ≲ q²(r/G) T²/k.
+Over both branches put a = J/k also when N = G. Expand the square and use E[W|k] = T and E[a|k] = c/G. This gives
+@ E[W²/J | k] = (2−c/G) T²/k + E[(W−aT)²/J | k].
+The pure full counts are trivial. Averaging proves a relative increase O(qr/G). Reflection handles the other class. This proves simultaneous control for all score laws, including those with a single nonzero conditional variance.
+## Choosing integer sizes even for tiny tolerances
+Let t = η^{1/5}√G. Choose r = max(1, floor(t)) and q = β min(1, ηG/r), where β is a sufficiently small absolute constant. For t ≥ 1 the fifth-power term in (17) is at most Cβη. For t < 1 it is at most CβηG/G^{5/2}. The linear term is always at most Cβη. Thus (1) holds and the saving qr is at least a constant times min(ηG,t). This proves the lower bound in (3) and supplies the strict construction used in Theorem 1. For η > 1 use the construction with tolerance one.
+---
+Necessity
+# 11   Matching the fifth power
+Assume Δ = 0 and 0 < η ≤ 1. By Section 6, N > G/2. Hence (7) gives E R ≤ 2ηG and c ≥ G/2. More importantly, by (1) and (6),
+@ E[(W−T)²] ≤ ((1+η)G/c−1)V ≤ 6η V.                                        (18)
+These are unconditional expectations at each p. We can exploit the exact support restriction at p = 1/2 without conditioning on the full count. Given R = r > 0, put Y = 2J−n and let Z be the sum of the r omitted independent fair signs. The full imbalance is Y+Z. On |Y| ≤ r + (G mod 2) the weight must equal H. Conditional on Y,
+@ E[(H−T)² | Y,r] ≥ (Y²+r−(G mod 2))² / (4G^{4}).
+Indeed H−T ≥ ((Y+Z)²−(G mod 2))/(2G²) and Jensen applies. On this event the left side equals the conditional contribution from (W−T)².
+## Small and moderate omissions
+For 4 ≤ r ≤ √G restrict to r/2 ≤ |Y| ≤ r. This costs at most a constant factor relative to r/√G in probability, since central admissible lattice points have mass at least c_{4}/√G and there are at least c_{5} r such points. For r = 1,2,3 take an admissible value under the forcing threshold with Y²+r−(G mod 2) ≥ 1. For instance the largest allowed nonnegative lattice point is r+(G mod 2). For r > √G take √G/2 ≤ |Y| ≤ √G. The latter event has probability bounded below, since n ≥ G/2. These binomial bounds follow directly from Stirling as in (10). Consequently (18) and (8) give
+@ E[min(R/√G,1)^{5}] ≲ η.                                                       (19)
+Thus the expected omission truncated at √G is O(η^{1/5}√G). The interval through any constant multiple of √G also costs at most this order, by (19).
+## Larger omissions
+For u ≥ 32√G and u ≤ G take 1−2p = u/(4G). Given any R ≥ u, the means of the prefix and full imbalances have magnitude at most u/4 and exactly u/4, respectively. Each has variance at most G. With probability at least one half, both are within u/8 of their means by Chebyshev and a union bound. Then W = H and H−T ≳ u²/G². Thus (18) and (8) imply Pr(R ≥ u) ≲ ηG/u². Summing beyond 32√G costs O(η√G). Together with (19) and E R ≤ 2ηG, this proves Theorem 2.
+---
+Joint limits
+# 12   Additional boundaries
+## Theorem 3   A cap-independent tolerance bound
+For sufficiently large G and 0 < η ≤ 1 every exact rule saves O(ηG), with an absolute constant independent of B. If Δ ≥ a/G for a fixed a > 0, this is sharp up to a constant depending only on a. The upper bound holds even with no cap.
+Write ρ = 1−c/G and ζ = (1+η)G/c−1. By Section 5 with η ≤ 1, ζ ≤ C(η+ρ). By (6), E[(W−T)²] ≤ ζV. For an event A determined by N of probability α, independence of T and N gives
+@ E_{p}[1_{A} (W−μ(p))²] ≤ 2(ζ+α)V(p).
+Take a large fixed t, set 1−2p = t/√G and A = {N ≤ G/t²}. The second moment under fair labels of the likelihood ratio on A, integrated only on A, is at most eα. This ratio only needs the prefix, since W uses the prefix. Thus by Cauchy–Schwarz and (8),
+@ α |μ(1/2)−μ(p)| ≤ √(2eα(ζ+α)V(1/2)) + √(2α(ζ+α)V(p)).
+The left side is at least α(t²/2−1)/G. For sufficiently large G the right side is at most C t √(α(ζ+α))/G. Hence α ≤ C(ζ+α)/t² with C independent of t. Outside A, (7) bounds E[R(1−1_{A})]/G by t²η. Consequently ρ ≤ α + t²η ≤ C′(η+ρ)/t² + t²η. Fix t so that the coefficient on ρ is below one half. This proves the upper bound. For the lower bound use the first scale in Section 8, with L bounded in terms of a and β a sufficiently small constant times η. All variance increases there are O(β).
+## A size that cannot be removed
+Even ignoring the cap and variance, an exact rule must sometimes use at least 2 floor(G/2) observations. To see this let Y_{i}′ be signs of mean z = 2p−1 and M their sample mean. Expand
+@ E T = E √(1−M²) = 1 − ∑_{l≥1} b_{l} E M^{2l},             b_{l} > 0,   ∑ b_{l} = 1.
+In each monomial only indices of odd multiplicity remain. Thus E M^{2l} is a polynomial in z with nonnegative coefficients summing to one, even powers only and degree at most 2 floor(G/2). The largest such power occurs with positive coefficient by taking distinct indices. The expansion converges also at the endpoints and cannot cancel that coefficient. A mixture of smaller degrees is impossible by (5). This is a direct degree argument, independent of the variance bounds. It explains why occasional large groups feature in the constructions.
+---
+Joint law
+# 12.1   Two vanishing allowances
+## Theorem 4   Uniform transition
+With absolute comparison constants, for all sufficiently large G, every Δ ≥ 0 and every 0 < η ≤ 1, set
+@ A = η^{1/5}√G,      D = η^{2/5}G/L,      E = ηG log(1+L)/L.
+Then S_{G}(η,H+Δ) ≍ min(ηG, A+D+E). If at most one short size is permitted, replace the sum by A+D. The convention at L = ∞ is D = E = 0. In particular the fifth power influences both the exact peak and the region just beyond it.
+## Proof of the upper bound
+Theorem 3 and (6) give E[(W−T)²] ≤ CηV for every p. If η ≤ G^{−5/8} then A ≥ ηG and the upper bound follows. For L ≤ C_{0} η^{−3/5}, D ≥ ηG/C_{0} and the same observation applies. Here C_{0} is any sufficiently large absolute constant. Treat Δ = 0 by Theorem 2. We may now assume η > G^{−5/8} and C_{0} η^{−3/5} < L < ∞. In particular A ≥ 1 and exp(−L/2) ≲ η.
+For 1 ≤ r ≤ G set z = b_{0} min(r,√(rL)) and t = z/√G, with a sufficiently small fixed b_{0} ≤ 1/16. We prove the following tail bounds when z ≥ 4. The constants are independent of both allowances.
+@ Pr(R ≥ r) ≲ η/t²    if t ≥ 4,             Pr(R ≥ r) ≲ η/t^{5}    if t < 4.          (20)
+For t ≥ 4 use the test in (10) and also require |K−Gp| ≤ z/4. Given any size missing at least r draws, these two count conditions jointly hold with probability at least 1/2 by Chebyshev. On this event B−T ≥ c_{6}t²/G = u for a small absolute c_{6}. Since f = B−W is nonnegative,
+@ u² ≤ (W−T)² + 2u f.
+This follows by splitting at f = u or expanding the square. Integrate over the event. The first term costs at most Cηt²/G². To bound the second, drop the restriction on K, then apply (10) and (5) to f. With b_{0} small enough the resulting bound on the tail is
+@ C [η + GΔ exp(C z²/r)] / t² ≤ C′ η/t².
+Indeed GΔ = exp(1−L) and C z²/r ≤ L/2. This proves the first case. In particular the probability of R ≥ ceil(G/2) is O(η) by choosing C_{0} sufficiently large relative to b_{0} and then G large.
+---
+Local transfer
+# 12.2   Resolving the central window
+For t < 4 take p = 1/2. Keep r ≤ R < G/2 and z ≤ |2J−N| ≤ 2z. Given any such size, the count event has probability at least c_{7} t. Indeed there are at least a constant times z lattice points, each within 8√G of zero for the sign sum, with n ≥ G/2. The implied Stirling constant can be very small, but is absolute. Relative to the peak row the fair prefix likelihood ratio on this event is at most C exp(C z²/r), by the denominator argument of (10). The omitted count there is within z+1 of its center. Reduce b_{0} if necessary.
+Conditional on N,J, the unobserved signs are independent and fair. Therefore on this event
+@ E[B−T | N,J] ≥ ((2J−N)²+R−1)/(2G²) ≥ c_{8} t²/G = u.
+Jensen now gives u² ≤ E[(W−T)² | N,J] + 2u f. Integrate and use (5). The second part of (20) follows from
+@ Pr(r ≤ R < G/2) ≲ η/t^{5} + GΔ exp(C z²/r)/t³ ≲ η/t^{5}
+and the O(η) bound on larger omissions. The use of a window of probability proportional to t is responsible for the fifth power.
+## Summation
+The integers with z < 4 contribute O(1), absorbed by A. The bound in (20), truncated at one, is no larger than the sum of the four separately truncated quantities
+@ Cη G^{5/2}/r^{5},      Cη (G/(rL))^{5/2},      Cη G/r²,      Cη G/(rL).
+For any exponent d > 1, summing min(1,(x/r)^{d}) over positive integers costs at most C_{d}x by splitting at x and integrating the tail. The first three sums cost O(A+D+√(ηG)) = O(A+D). The last costs O((ηG/L)(1+log(L/η))) = O(D+E), since η log(1/η) ≲ η^{2/5}. With one nonzero omission take r times its tail instead of summing. The last bound then costs at most CηG/L ≤ CD, and the others still cost O(A+D). This proves both upper bounds.
+## Why two local comparisons were needed
+At a fixed positive tolerance (11) uses the whole variance budget. At vanishing tolerance almost all of that variance is already present in the full statistic. Equation (6) subtracts it exactly. In the narrow window the full count need not concentrate near the observed one. Taking the mean over the missing signs before comparing deficits retains the needed lower bound.
+---
+Joint construction
+# 12.3   Achieving the joint rate
+The strict rule gives a saving comparable to min(ηG,A). For the last term E, repeat Section 8 with β a small absolute constant times η, giving a saving at least c_{9} E for L ≤ G^{3/4}. For larger L, E ≲ A uniformly in η, and E ≤ ηG. The only missing term is min(ηG,D). It must already be achievable with one short size.
+## A short branch of constant probability
+Put x = min(ηG,D). If η ≤ G^{−5/8} we are done by the strict construction. Now A ≥ 1, so we may also discard x < 8 at the price of an absolute constant. Take
+@ r = floor(x/4),        w = 8√(rL),        q = β_{0}
+for an absolute constant β_{0} > 0 to be fixed. Then r ≍ x, r ≤ G/4, r/G ≤ η, and w ≤ 4η^{1/5}√G. In particular w ≤ n/2 for sufficiently large G. Use the plateau and the full repair in Sections 7 and 8. Those cap estimates require only a sufficiently small absolute probability and apply unchanged.
+## Variance for the new width
+The band argument (16) gives
+@ E[(u_{r}−h_{n})²] ≤ C (w/√G)^{5} V ≤ C′ ηV.
+For clarity, the change on the band is at most C(w/G)² in absolute value. Its probability is at most C w/√G on the central p interval, and at most C p G exp(−c_{3} G) below it, with a reflected estimate above. These imply the display by (8) and w ≥ 1. Equation (15) adds O((r/G)V), also O(ηV).
+For either class the proof of Section 10 needs only one modification. A prefix on the new band forces |2k−G| ≤ r+w ≤ G/2 for large G. Both the prefix and the full group have both class counts of order G. The squared change on the band is bounded by C(w/G)^{4} ≤ C/G² ≤ C r/G. Hence the same conditional class estimate applies, with the resulting relative increase O(qr/G). By (14), the gap increase is at most C qη/(1−q). Choosing β_{0} small enough proves feasibility, with saving comparable to x.
+## Combining the estimates
+Select the best eligible construction. The maximum of the three savings is within a constant factor of min(ηG,A+D+E). The first and second constructions for terms A and D each use just one short size. This proves Theorem 4. No mixing of rules with different variance allowances is needed.
+---
+Variants
+# 13   Which constraints actually matter?
+## Scaling and approximate preservation
+For the problem with B = 1+δ, divide the constructed weights by B to meet a cap of one. Every prompt mean changes by the same relative factor 1/B, while all variances are divided by B². Thus for any fixed a > 0 an allowance of a/G in relative mean error suffices for linear savings at cap one and fixed η. A common learning-rate multiplier recovers the original update in a linear step, but reinstates the original effective cap. If global scaling is free the strict-cap obstruction has a different interpretation. Section 9 gives a simpler deterministic alternative for fixed positive bias. Inequality (7) still applies to every relative-error guarantee.
+## Changing the normalization
+Multiplying the reference by a positive constant λ_{G} simply replaces B by B/λ_{G}, by a bijective change of weights. Sample standard deviation gives λ_{G} = √((G−1)/G). With the same absolute cap one, the effective slack is of order 1/G even for even G. At its own attainable peak the strict law returns. Normalizing the full peak to one also gives the strict law for either parity. A restriction such as w(n,j) ≤ h_{n}(j) is stronger. By strict concavity, conditional on K = 1 any shorter group then gives a strictly smaller mean, so no saving is possible. This distinguishes a bound on total contrast from restrictions on a per-response advantage.
+## Fixed additive stabilizer
+Dividing by population standard deviation plus ε > 0 replaces h by φ(h) = h²/(h+2ε). With ε fixed, (2) holds with H replaced by φ(H). Here are details to check the change of shape. On [0,1] the function F(u) = u/(√u+2ε) has derivative bounded above and bounded away from zero. Thus the new variance is comparable to Var(T²) by independent copies. The gap from the peak is comparable to H²−T². At the center the mean gap from φ(1) is O(1/G) and at the shifted tests it is at least a constant times (1−2p)². In Section 6 use the latter estimate minus O(1/G²). This proves the same upper argument.
+For the construction use φ(H) on each band and φ(h_{n}) elsewhere. The cap calculation uses the same quadratic deficit. Nonnegativity follows from φ(h) ≍ h² and E[h_{n}²|K] ≤ T². At G ≥ n ≥ 3G/4 the class moments are comparable to those for h_{n}^{4}/J, equal in expectation to 16(n−1)p(1−p)[1+(n−2)(1−p)]/n³ by expanding J(n−J)². Their ratios to the corresponding full moments are bounded. For deletion use |h(y)²−h(x)²| ≤ 4|y−x|(|1−2x|+|y−x|). In the center use Section 9, away from it the conditional second moment gives O(rb/G²). The band estimates remain valid since Var(T²) ≍ bD_{0}/G. This proves the stated extension for fixed η. Constants can depend on ε. For sample deviation plus ε the map is λ_{G} times the population version with stabilizer λ_{G}ε. These comparisons are uniform on any compact subinterval of positive stabilizers. No uniformity down to zero is asserted.
+---
+Budgets
+# 14   Counterfactuals and budgets
+## If changing the target is acceptable
+Without standard deviation normalization the centered update is h_{n}² D/4. Multiplication by n/(n−1) gives the leave-one-out estimator. Equivalently it averages the symmetric kernel (Y_{i}−Y_{j})(S_{i}−S_{j})/2 over unordered pairs. Its expectation is Cov(Y,S). To preserve the raw full-group mean multiply the leave-one-out statistic by (G−1)/G. The resulting contrast weight 2j(n−j)(G−1)/(n(n−1)G) is at most one.
+For a fixed prompt the variance times n has form A + C/(n−1), A,C ≥ 0. Subtract from the kernel its mean and its two centered conditional means given each argument. The residual has zero mean conditional on either argument, so only equal pairs contribute to its variance. The first-order part is twice a sample mean and is orthogonal to the residual. This proves the formula, a standard U-statistic calculation [3,4]. Hence n−1 ≥ (G−1)/(1+η) suffices for this changed target. The rare failure-noise test gives equality in the worst-case ratio as p tends to zero, since for one success the corrected weight is 2(G−1)/(nG). Uniform exact preservation of this objective is often easier.
+## Expected and realized costs
+For independent random prompts under the same size law let M be the conditional mean update, A the average reference conditional variance and A′ its analogue. The ratio of efficiencies expressed as variance costs is
+@ c(A′ + Var M) / [G(A + Var M)].
+The gain from prompt diversity offsets within-prompt noise precisely when cA′−GA ≤ (G−c) Var M. If the denominator vanishes all exact feasible updates have zero variance. A fixed number of independent groups gives (1) at equal expected spending after accounting for the number of groups. The stopping convention matters. Section 14.1 treats a complete-prefix rule.
+There is an exact finite-budget implementation for rational size probabilities. In a batch of b independent prompts use exactly b q_{n} groups of size n, randomly permuted, and average equally over prompts. Assume b q_{n} and bc/G are integers. The expected average is unchanged. Its variance is ∑ q_{n} Var(X | N=n)/b, at most Var(X)/b by total variance. Compare to bc/G independent reference groups. This stratification removes the between-size term, so (1) is sufficient. The argument uses fresh iid prompts or independent repetitions of one prompt. Fixed heterogeneous lists with size-dependent means require a separate covariance calculation.
+## Accounting
+An iid response cost of finite mean paid per answer scales expected expenditure by c/G even if length correlates with reward. With iid prompts and independent size choice the same is true after averaging. A per-prompt fee F and mean response cost T change the cost ratio to (F+cT)/(F+GT). Additional per-prompt overhead must be below (G−c)T to break even at equal prompt count. Padding every group to G may erase all savings. Random token denominators, prefix sharing, asynchronous queues, clipping, multiple optimization epochs and parameter changes need separate measurements.
+---
+Finite budgets
+# 14.1   Stopping before the first group that will not fit
+Take iid pairs (N_{i},X_{i}) of costs and updates with 2 ≤ N_{i} ≤ G. Preassign the sizes in order, allowing no skips or substitutions. With budget b ≥ G, let τ be the length of the longest prefix costing at most b. Average the τ updates equally, obtaining M. The first group always fits. This sum-quota rule has a classical unbiasedness property [16]. We record its second-moment calculation to connect (1) to finite budgets.
+## A pair formula
+For μ = E X_{1}, σ² = Var X_{1}, and c = E N_{1}, one has
+@ E M = μ,             Var M = E[(X_{1}−X_{2})²/(2τ)].
+Here X_{2} is defined on the potential sequence even when only one group fits. Conditional on τ = n the first n pairs are exchangeable, since their total cost and the next cost determine the event. Hence the conditional mean of M equals that of X_{1}. Write d and a for the conditional expectations of X_{1}² and X_{1}X_{2}. The conditional second moment of M is a+(d−a)/n by counting diagonal and off-diagonal terms. This holds even at n = 1. Moreover the first two pairs are exchangeable also on τ = 1, since then exactly the condition N_{1}+N_{2} > b is needed. Thus d−a is the conditional expectation of (X_{1}−X_{2})²/2. Averaging uses E X_{1}X_{2} = μ² and proves the formula.
+## Uniform comparison for b > 3G
+@ cσ²/(b+2G) ≤ Var M ≤ cσ²/(b−3G).
+Let J(v) count the groups that fit in budget v starting at group three. The bounds 2+J(b−2G) ≤ τ ≤ 2+J(b) depend at their two ends only on this independent tail. By the Wald identity for the bounded first crossing, c E[J(b)+1] ≤ b+G. Jensen yields the lower bound. For v = b−2G the J(v) accepted groups spend more than v−G. Their average cost has expectation c by the same unbiasedness argument. Hence E[1/J(v)] ≤ c/(v−G), giving the upper bound. Against floor(b/G) full groups, (1) implies a variance ratio at most (1+η)b/(b−3G) whenever the reference variance is positive.
+## Why the denominator matters
+Suppose (N,X) equals (2,0) or (3,1) with equal probabilities and b = 4. The true variance is 1/4 while σ² E[1/τ] = 7/32. At budget 5 the respective answers are 1/8 and 5/32. Both signs of error occur. Retrying small sizes to fill the remainder, averaging by token count or including a group that crosses the budget changes the argument. The unused budget is less than G. Exact spending is available through Section 14 when its divisibility conditions hold.
+---
+Checks
+# 15   Finite checks and a decision reversal
+## Certificates at finite G
+The accompanying program chooses short tables, computes their exact degree elevations by adding one unseen slot at a time, and bounds the full repair by rational intervals. It checks the gap variance difference as a degree-2G Bernstein polynomial and both class differences at degree G. Nonnegative coefficients after midpoint subdivision are sufficient. Reflection covers the second class. All tests below use η = 0.1 as an illustration. None of these checks is used to infer the asymptotic orders.
+For G = 64 use sizes 56 and 48 with probabilities 1/8 and 1/16, respectively. Their band widths are 8 and 12. Outside each band use h_{n} rounded down to a multiple of 1/(10^{20}n). The remainder goes to the exact full repair. The cap 1+10^{−6} suffices and c = 62. Widening only the second band to 14 makes the cost-adjusted gap variance ratio at p = 1/2 exceed 1.10565. A wider plateau can satisfy the cap more easily while failing the variance test.
+A smaller regression case uses G = 8. With probability 3/8 take seven responses and weights (0, .76, .91, 1, 1, .91, .76, 0). The full repair stays under one. The saving is 3/64. At 488 responses, this gives 24 short groups and 40 full groups against 61 reference groups. In contrast a mean-only rule using five responses with probability (8−2√7)/3 and unit mixed weights attains c = 2√7, the lower bound from k = 1. Directly, its mixed probabilities conditional on k are (0,35,50,55,56,55,50,35,0)/56. Substitution verifies the cap but its gap variance ratio at the center is about 2.63.
+## The same budget can favor either decision
+Consider two equally likely prompts with success probabilities logistic(logit(p)+bθ), using pairs (p,b) = (0.1,1) and (0.5,−0.43). At θ = 0 the score is b(Y−p). The negative slope was chosen to contrast two conflicting updates. At 24 answers take three groups of eight or four groups of six. A hypothetical step is 0.1 times the average update. Enumerating the independent prompt and count outcomes gives the following changes in expected success probability at the indicated evaluation mix. These are floating-point sums over a toy policy.
+| Group size / Mean update / 50% first prompt / 80% first prompt
+| 8 / +0.005005 / −0.00000079 / +0.00003101
+| 6 / −0.002969 / +0.00000516 / −0.00001090
+A size-six table (0, .878, .952, 1, .952, .878, 0) keeps the relative mean error below or equal to 0.5% at every p, yet the center gap ratio exceeds 1.55. By (7), no deterministic reduction at this G meets both that bias and the stated variance limit. These examples isolate a tradeoff. They supply no evidence of improved language-model accuracy.
+---
+Positioning
+# 16   Relation to earlier work
+## Objectives and variance
+Davis and Recht [1, Sections 4 and 6] develop the binary Bernstein representation, including the GRPO objective. Zhang [2, Proposition 1, Theorem 3 and Appendix G] studies reward-dependent selection, fixed-size polynomial realizability and adaptive stopping. Care is needed about units. A multiplier of the policy gradient of p differs from a multiplier of the class mean gap by p(1−p). The present constraints are on the latter, with the normalization in (4).
+Zhou et al. [3] and Gong et al. [4, equations 4–6] develop the U-statistic analysis behind Section 14. For a fixed sampling budget the latter balances between-prompt variance against a second-order term. Its leave-one-out analysis omits reward variance normalization [4, limitations, item 2]. Pairwise representations [13] and inclusion reweighting [12] give valuable alternatives when targeting a pair statistic. A higher-degree target need not survive that replacement.
+## Sampling and inference
+Goyal and Sigman [5, Theorem 2.3] characterize bounded-degree Bernoulli simulation in the Bernstein basis. The nonadaptive factory representation is explicit in [6, Section 2.1]. Its Theorem M treats moments of the input count for fixed continuous targets strictly inside the unit interval. Here the targets vary with G, vanish at both ends and approach the upper boundary. There is a hard input horizon and a variance constraint on real weights. Turning a weight divided by the cap into a single Bernoulli output would add conditional variance. Neither bounded-output representation nor the conditioning identity alone determines (2).
+Other relevant comparisons include nonnegative unbiased estimation [7], finite population concentration [8], work-normalized variance [9] and recent results on stopping and positive approximation [15]. Equations (4)–(6), the inclusion-count calculations and the use of conditioning are standard consequences of these probabilistic ideas. The contributions proposed here are the savings orders in Theorems 1–4, the cost of limiting support, and the matching use of several central bands under one exact repair.
+## Information can be more valuable than a new estimator
+VIP [10] uses predictive variance information. Pilot-Commit, SARA and C-GRPO [11] collect information in stages. CARAT [14] explicitly considers token cost. These methods address different decisions. If p were supplied, a fixed n could match the contrast mean by taking a constant mixed weight E T divided by 1−p^{n}−(1−p)^{n}, provided it fits the cap. With a predictor one must account for prediction error and verify the variance constraint separately. A rule that sees labels before stopping also changes the prefix law. Our impossibility statements do not rule out savings in those regimes.
+## Remaining questions
+Sharp constants, the optimal finite tables, and the smallest admissible nonuniform bias for a prescribed saving remain open here. A training comparison would need a specified task distribution, optimizer, cost accounting and an outcome measured on held-out prompts.
+---
+Explicit constants
+# Appendix   A finite recipe without optimization
+The following deliberately conservative choices make the two principal regimes constructive without searching over tables. For every G ≥ 64 and η > 0 let q_{0} = min(1/8, η/2000). Use one short branch and the repair in Section 7. These probabilities certify feasibility and can be very conservative.
+## Proposition 5
+At cap H choose r = floor(√G), width 2r, and probability q = q_{0}. At cap 1+a/G, a > 0, choose r = floor(G/4), use h_{n} directly without a band, and take q = min(q_{0}, a/(2a+1)). In either case the saving is qr and (1) holds. The strict choice also works under any larger cap.
+## Cap and variance constants
+Put l = 2k−G. For the strict choice, |l| ≤ r puts every possible prefix in the band. Otherwise E[H−u|k,n] ≤ l²/G² + r/(n(G−1)) ≤ 3l²/G² ≤ 8(H−h_{G}(k)), since |l| ≥ 2. For the second choice E[B−u|k,n] ≤ B−1+l²/G²+1/G ≤ (2+1/a)(B−h_{G}(k)). These prove (13). The lower weight bound follows from Section 7.
+First, (8) with the explicit formula for Var(T²) gives V ≥ (b/G)(d_{0}²+4b/G) ≥ b/G² and V ≥ bD_{0}/(2G). We claim that for every 3G/4 ≤ n ≤ G,
+@ E[(h_{n}−h(p))²] ≤ 128 V.
+When d_{0} ≤ 1/2, rationalization as in Section 4 gives an upper bound (128/3)(b d_{0}²/n + 3b²/n² + b/n³) ≤ 64 bD_{0}/G. Otherwise take p ≤ 1/4 by reflection. The covariance squared in Section 4 is at least 3b². Also E[(T+E T)² Z²] ≤ 8p bG + 8b + 8b²G ≤ 24b(1+bG), so V ≥ min(b,1/G)/16. The elementary upper bounds 4/n by rationalization and 8b by nonnegativity prove the claim.
+Thus E[(h_{n}−T)²] ≤ 512V. On the strict band |2J−n| ≤ 2r ≤ n/2, the squared change from h_{n} is at most 51/G². The band has probability at most 16b/3 by taking the expectation of (J/n)(1−J/n), which is at least 3/16 there. Hence E[(u−h_{n})²] ≤ 272V. Altogether E[(u−T)²] ≤ 1568V. By (14) the relative variance increase is at most 1568q/(1−q) ≤ η. The bound in Section 7 for each class increases its moment by at most 7q in relative terms. This completes the proof.
+## Implementation
+For a requested count k the full repair needs at most r+1 hypergeometric terms by conditioning on the number of successes among the omitted answers. This is an offline table calculation. Equalities in this paper refer to real weights. Rounding can violate a saturated cap or break exact equality. The associated program separates arithmetic enclosures for the mathematical recipe from floating-point checks of the evaluator. The integer threshold 64 is a sufficient condition used to simplify the constants. It has no proposed significance for training.
+---
+Sources
+# References and verification
+= [1] D. Davis and B. Recht. What is the objective of reasoning with reinforcement learning? arXiv 2510.13651 (2025).
+= [2] X. Zhang. Which Way Does the Bias Go? The Implied Objectives of Reward-Dependent Sampling in RLVR. arXiv 2612.14065v2 (2026).
+= [3] H. Zhou, K. Ye, E. Xu, J. Zhu, S. Gong and C. Shi. Demystifying Group Relative Policy Optimization. Its Policy Gradient is a U-Statistic. arXiv 2603.01162 (2026).
+= [4] S. Gong, K. Ye, V. Chernozhukov, X. Zhang and C. Shi. U-Statistics-Powered LLM Reasoning. arXiv 2611.33064 (2026).
+= [5] V. Goyal and K. Sigman. On Simulating a Class of Bernstein Polynomials. Author manuscript, Columbia University, www.columbia.edu/~vg2277/simulate_bernstein.pdf.
+= [6] EDGE-Public. Finite moments of nonadaptive Bernoulli factories, an exact approximation criterion. Public manuscript in LUOLINGc325/EDGE-Public, 25 November 2026.
+= [7] P. E. Jacob and A. H. Thiéry. On nonnegative unbiased estimators. Annals of Statistics (2015), arXiv 1309.6473.
+= [8] R. Bardenet and O.-A. Maillard. Concentration inequalities for sampling without replacement. Bernoulli (2015), arXiv 1309.4029, Proposition 1.2.
+= [9] P. W. Glynn and W. Whitt. The Asymptotic Efficiency of Simulation Estimators. Operations Research 40 (1992), 505–520.
+= [10] H. T. Nguyen et al. Adaptive Rollout Allocation for Online Reinforcement Learning with Verifiable Rewards. arXiv 2602.01601v3 (2026).
+= [11] W. Kim et al. Spend Your Rollouts Where It Counts. arXiv 2605.26606. P. Nomand et al. Early Verdicts, Better Budgets. arXiv 2607.26253. A. Fayyazi et al. C-GRPO. arXiv 2611.05591. See also verl-project/verl issue 8077 (2026).
+= [12] P. Nomand et al. PAIR. Pairwise-Aware Inclusion Reweighting for Adaptive Rollout Allocation in RLVR. arXiv 2608.11368v2 (2026).
+= [13] Y. Wu et al. It Takes Two. Your GRPO Is Secretly DPO. arXiv 2510.00977v3 (2026).
+= [14] C. Nguyen et al. CARAT. Contrast-Aware Token-Normalized Rollout Allocation for Efficient Group-Relative Policy Optimization. arXiv 2612.05757 (2026).
+= [15] C. D. Long. Stopping-time moments of Bernoulli factories and Positive polynomial and rational approximation for Bernoulli factories. Hexagon manuscripts 2612.01357v1 and 2612.01365v1 (2026).
+= [16] P. W. Glynn and P. Heidelberger. Bias Properties of Budget Constrained Simulations. Operations Research 38 (1990), 801–814. See also W. K. Kremers, Completeness and Unbiased Estimation for Sum-Quota Sampling (1986), DOI 10.1080/01621459.1986.10478375.
+## Verification and disclosure
+The research, proofs, exposition and code were developed with substantial AI assistance from OpenAI Codex. This is a research draft without external peer review. The accompanying Lean file verifies selected finite statements, including a strict-cap upper bound under explicit joint-law hypotheses. The full asymptotic proofs and the connection of those laws to the sampling experiment require mathematical review. The program check.py is a separate arithmetic and numerical check. No model training was performed.

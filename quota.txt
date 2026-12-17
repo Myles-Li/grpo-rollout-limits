@@ -1,0 +1,8 @@
+budget 3 mean 1/2 variance 1/4 independence shortcut 1/4
+budget 4 mean 1/2 variance 1/4 independence shortcut 7/32
+budget 5 mean 1/2 variance 1/8 independence shortcut 5/32
+budget 6 mean 1/2 variance 1/8 independence shortcut 23/192
+budget 10 mean 1/2 variance 13/192 independence shortcut 527/7680
+budget 14 mean 1/2 variance 91/1920 independence shortcut 1021/21504
+budget 18 mean 1/2 variance 521/14336 independence shortcut 5369/147456
+budget 7 mean 0 variance 17/36 independence shortcut 395/648
