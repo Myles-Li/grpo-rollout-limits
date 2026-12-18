@@ -1,0 +1,5 @@
+'BinaryBatch.counts' does not depend on any axioms
+'BinaryBatch.restore' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryBatch.batchMean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryBatch.fixedCounts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryBatch.signedSums' depends on axioms: [propext, Classical.choice, Quot.sound]

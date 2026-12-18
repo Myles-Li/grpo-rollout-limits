@@ -1,0 +1,114 @@
+cert 8 [(7, '3/8')] cap+ 0 cost 61/8 saved 3/64 depths 1 0
+cert 64 [(56, '1/4')] cap+ 0 cost 62 saved 1/32 depths 1 0
+max full-count residual float 1.11e-16
+max full-count residual f32 1.46e-08
+REFERENCE
+step 300 shared values equal 48 of 48
+total timed training seconds 222.5618
+
+400 updates, lr 0.004, seeds 91-96
+method   prob%  greedy%  time_median_s  wins_vs_full
+full    12.206  12.800    1.4558          -
+short   11.173  11.492    1.4227          3
+mix     12.716  13.158    1.4630          4
+repair   9.147   9.550    1.4579          2
+repair minus full (pp in seed order) -2.8305 -11.6079 +2.7212 +3.4207 -7.3115 -2.7475
+mean -3.0592 median -2.7890 sd 5.7743 wins 2/6 leave-one-out [-4.3552,-1.3495]
+repair minus short (pp in seed order) -5.7860 -2.5653 -3.1711 +3.4182 -6.8914 +2.8404
+mean -2.0259 median -2.8682 sd 4.3066 wins 2/6 leave-one-out [-3.1147,-1.0528]
+repair minus mix (pp in seed order) -8.8961 -5.6819 +0.6531 +4.4099 -8.5585 -3.3445
+mean -3.5696 median -4.5132 sd 5.2778 wins 2/6 leave-one-out [-5.1656,-2.5044]
+median paired seconds ratio repair/full 0.9976
+
+1200 updates, lr 0.004, seeds 91-96
+method   prob%  greedy%  time_median_s  wins_vs_full
+full    18.354  18.400    4.4167          -
+short   16.980  17.017    4.4869          2
+mix     19.407  19.458    4.7090          3
+repair  19.157  19.208    4.5455          4
+repair minus full (pp in seed order) -2.7188 -3.4513 +4.0560 +3.2112 +1.0561 +2.6675
+mean +0.8035 median +1.8618 sd 3.1757 wins 4/6 leave-one-out [+0.1529,+1.6544]
+repair minus short (pp in seed order) -1.4035 -1.6716 +3.4198 +9.0741 -2.7194 +6.3658
+mean +2.1775 median +1.0081 sd 4.8635 wins 3/6 leave-one-out [+0.7982,+3.1569]
+repair minus mix (pp in seed order) -9.1846 -3.5688 +5.2889 +0.1349 +1.5156 +4.3162
+mean -0.2496 median +0.8253 sd 5.3970 wins 4/6 leave-one-out [-1.3573,+1.5374]
+median paired seconds ratio repair/full 1.0262
+
+800 updates, lr 0.008, seeds 191-196
+method   prob%  greedy%  time_median_s  wins_vs_full
+full    20.275  20.333    3.0397          -
+short   17.569  17.617    3.3001          2
+mix     19.772  19.883    3.0371          2
+repair  21.356  21.433    3.2910          2
+repair minus full (pp in seed order) -0.0171 -2.2969 +13.6593 +1.1210 -4.3739 -1.6034
+mean +1.0815 median -0.8103 sd 6.4466 wins 2/6 leave-one-out [-1.4341,+2.1726]
+repair minus short (pp in seed order) -7.6035 -4.9118 +21.0727 +4.0350 -3.9284 +14.0626
+mean +3.7878 median +0.0533 sd 11.5705 wins 3/6 leave-one-out [+0.3308,+6.0660]
+repair minus mix (pp in seed order) -7.2712 -0.1863 +15.7784 -3.9213 +5.7604 -0.6532
+mean +1.5845 median -0.4197 sd 8.1949 wins 2/6 leave-one-out [-1.2543,+3.3556]
+median paired seconds ratio repair/full 1.0445
+
+REPLAY
+matching scalar measurements 576 of 576 max absolute difference 0.0
+step 300 shared values equal 48 of 48
+total timed training seconds 360.7523
+
+400 updates, lr 0.004, seeds 91-96
+method   prob%  greedy%  time_median_s  wins_vs_full
+full    12.206  12.800    6.0373          -
+short   11.173  11.492    6.2418          3
+mix     12.716  13.158    6.6128          4
+repair   9.147   9.550    6.3666          2
+repair minus full (pp in seed order) -2.8305 -11.6079 +2.7212 +3.4207 -7.3115 -2.7475
+mean -3.0592 median -2.7890 sd 5.7743 wins 2/6 leave-one-out [-4.3552,-1.3495]
+repair minus short (pp in seed order) -5.7860 -2.5653 -3.1711 +3.4182 -6.8914 +2.8404
+mean -2.0259 median -2.8682 sd 4.3066 wins 2/6 leave-one-out [-3.1147,-1.0528]
+repair minus mix (pp in seed order) -8.8961 -5.6819 +0.6531 +4.4099 -8.5585 -3.3445
+mean -3.5696 median -4.5132 sd 5.2778 wins 2/6 leave-one-out [-5.1656,-2.5044]
+median paired seconds ratio repair/full 1.063
+reverse_prob means (%) by method 12.091 11.369 12.798 9.130
+vs full mean -2.9610 pp median -2.6575 pp wins 2/6
+vs mix mean -3.6676 pp median -4.7874 pp wins 2/6
+unseen_prob means (%) by method 12.607 10.487 12.433 9.205
+vs full mean -3.4023 pp median -3.2483 pp wins 2/6
+vs mix mean -3.2275 pp median -3.5550 pp wins 2/6
+
+1200 updates, lr 0.004, seeds 91-96
+method   prob%  greedy%  time_median_s  wins_vs_full
+full    18.354  18.400    4.9928          -
+short   16.980  17.017    4.8401          2
+mix     19.407  19.458    4.8855          3
+repair  19.157  19.208    4.9224          4
+repair minus full (pp in seed order) -2.7188 -3.4513 +4.0560 +3.2112 +1.0561 +2.6675
+mean +0.8035 median +1.8618 sd 3.1757 wins 4/6 leave-one-out [+0.1529,+1.6544]
+repair minus short (pp in seed order) -1.4035 -1.6716 +3.4198 +9.0741 -2.7194 +6.3658
+mean +2.1775 median +1.0081 sd 4.8635 wins 3/6 leave-one-out [+0.7982,+3.1569]
+repair minus mix (pp in seed order) -9.1846 -3.5688 +5.2889 +0.1349 +1.5156 +4.3162
+mean -0.2496 median +0.8253 sd 5.3970 wins 4/6 leave-one-out [-1.3573,+1.5374]
+median paired seconds ratio repair/full 0.974
+reverse_prob means (%) by method 18.185 17.238 19.434 19.164
+vs full mean +0.9787 pp median +1.1777 pp wins 4/6
+vs mix mean -0.2706 pp median +0.3958 pp wins 3/6
+unseen_prob means (%) by method 18.944 16.076 19.312 19.135
+vs full mean +0.1909 pp median +1.2674 pp wins 4/6
+vs mix mean -0.1765 pp median +2.3261 pp wins 4/6
+
+800 updates, lr 0.008, seeds 191-196
+method   prob%  greedy%  time_median_s  wins_vs_full
+full    20.275  20.333    3.2639          -
+short   17.569  17.617    3.2036          2
+mix     19.772  19.883    3.2449          2
+repair  21.356  21.433    3.3916          2
+repair minus full (pp in seed order) -0.0171 -2.2969 +13.6593 +1.1210 -4.3739 -1.6034
+mean +1.0815 median -0.8103 sd 6.4466 wins 2/6 leave-one-out [-1.4341,+2.1726]
+repair minus short (pp in seed order) -7.6035 -4.9118 +21.0727 +4.0350 -3.9284 +14.0626
+mean +3.7878 median +0.0533 sd 11.5705 wins 3/6 leave-one-out [+0.3308,+6.0660]
+repair minus mix (pp in seed order) -7.2712 -0.1863 +15.7784 -3.9213 +5.7604 -0.6532
+mean +1.5845 median -0.4197 sd 8.1949 wins 2/6 leave-one-out [-1.2543,+3.3556]
+median paired seconds ratio repair/full 1.044
+reverse_prob means (%) by method 20.195 17.704 19.775 21.325
+vs full mean +1.1307 pp median -0.9714 pp wins 2/6
+vs mix mean +1.5501 pp median -1.2515 pp wins 2/6
+unseen_prob means (%) by method 20.556 17.096 19.761 21.465
+vs full mean +0.9095 pp median +0.5920 pp wins 4/6
+vs mix mean +1.7045 pp median +2.3749 pp wins 4/6

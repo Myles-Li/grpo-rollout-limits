@@ -44,6 +44,12 @@ For the even strict case let g=G, k=G/2, L=√G (this **local** L is not the log
 
 Constructing these joint measures from the iid experiment, proving the combinatorial row formula and its marginal identities, and connecting the scaling to (1) are mathematical steps in the paper. The file does not assert the asymptotic theorems end to end. A useful next formalization target is a single finite count law supplying both row and walk identities.
 
+## Training supplement
+
+The 46 declarations above are unchanged. Independently run `lean -j1 --stdin < experiment/Batch.lean` in the same environment. [Batch.lean](experiment/Batch.lean) checks the batch counts, the real-valued restoration identity after a short row is elevated, the expected batch mean, the implication of the raw mixture variance bound for independent fixed counts, and the signed class-sum reduction. [Batch log](experiment/batch-lean.txt) lists the five additional declaration dependencies. The first uses no axioms. The others use only the standard axioms listed above. The finite-sample certificate itself is arithmetic in Python. The new proofs assume the conditional moments, independence for variance addition and the probability interpretation given in Section 14. They do not verify the training code, floating-point execution, random generator quality or multi-step optimizer behavior.
+
+[Experiment notes](experiment/README.md) distinguish the original 72 runs, the regeneration of their statistical summaries and the paired replays. The archived CSV checks have no training dependency.
+
 ## Python and typesetting
 
 The commands in [README](README.md) work from a clean extraction. Certificates use exact integer square root enclosures for radicals. A lower or upper endpoint of an enclosure is a bound on the exact repaired weight. The prescribed short tables in check.py sometimes use the lower endpoint as their actual weight. The certificate checks the sign of the variance difference on the entire interval, with repeated bisection if the initial Bernstein coefficients have mixed signs. Exhausting a subdivision limit would leave the sign undecided. The two negative examples instead have direct lower bounds on the variance ratio at one half. The toy and sampled tables use binary64 and are separate diagnostics.

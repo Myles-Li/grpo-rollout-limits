@@ -1,8 +1,10 @@
 # Rollout limits for binary GRPO
 
-How many answers can a trainer skip per question without changing what it learns on average from easy or difficult questions? Smaller groups leave room for more prompts, but they are more likely to contain only wrong answers. Compensating with large occasional updates costs variance.
+When a model tries fewer answers per question, the same budget covers more questions. A hard question can then lose its only correct answer, leaving no contrast to learn from. How much can we cut while keeping the average update for each difficulty and limiting the extra noise?
 
-This repository studies that tradeoff for a frozen policy, iid responses, binary rewards and a sequence-level population-standardized update. It contains a [research manuscript](paper.pdf), a [partial Lean formalization](Limits.lean), an [arbitrary-size construction](recipe.py) and [finite certificates](check.py). The results bound a statistical cost. They provide no evidence of faster training or better final accuracy.
+The [paper](paper.pdf) goes beyond describing the expected binary GRPO update. It gives matching bounds on the number of answers that can be saved by choosing group sizes before seeing any answers. The key constraint is the maximum weight a single group can receive. The bounds cover a frozen policy, independent responses, binary rewards and a sequence-level update using population standard deviation. See [Lean proof coverage](VERIFY.md), the [general construction](recipe.py) and [finite certificates](check.py).
+
+**Training supplement v1.1** — With 3,416 two-digit answers per step, a corrected mixture of seven and eight answers covered 448 prompt draws instead of 427. Across three small-policy schedules this did **not** reliably improve held-out accuracy or training time. The [experiment, paired results and replay instructions](experiment/README.md) include the losses as well as the wins. The original mathematical manuscript is unchanged. The CUDA replay matched all 576 checkpoint values. It reused the same seeds and test set.
 
 ## What changes the answer?
 
@@ -25,9 +27,23 @@ At infinity both terms containing L vanish. Only the last term is lost if just o
 
 [Davis and Recht](https://arxiv.org/abs/2510.13651) and [Zhang](https://arxiv.org/abs/2612.14065) provide objective and polynomial characterizations. [Gong et al.](https://arxiv.org/abs/2611.33064) analyze a leave-one-out estimator without this reward normalization. [Nonadaptive Bernoulli factories](https://github.com/LUOLINGc325/EDGE-Public/blob/main/papers/nonadaptive-bernoulli-moment-characterization/paper.en.md) also use mixtures of Bernstein polynomials. This work studies a changing target with a hard horizon, a real weight cap, exact preservation, and simultaneous variance constraints. The main proposed additions are the matched rates, including the transition for tiny headroom, and the advantage of using several short sizes. See Section 16 for attribution and scope.
 
+## From a certificate to training
+
+For the **G=64 certificate**, a quarter of groups use 56 answers and the rest use 64. With the supplied weights and a 10% variance-cost allowance the expected count is 62, a 3.125% reduction per prompt. This is a feasible finite example, with no wall-clock implication.
+
+The **G=8 training test** uses a different certificate. Each step has 168 seven-answer and 280 eight-answer groups in the two mixed arms. Their only difference is the weights. The other arms use eight or seven answers throughout. The table gives final mean probability of getting both digits right on a single draw, averaged over the same six seeds within each row.
+
+| Steps | Learning rate | Eight | Seven | Mixed | Corrected mix | Corrected beats eight |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 400 | 0.004 | 12.206% | 11.173% | 12.716% | 9.147% | 2/6 |
+| 1,200 | 0.004 | 18.354% | 16.980% | 19.407% | 19.157% | 4/6 |
+| 800 | 0.008 | 20.275% | 17.569% | 19.772% | 21.356% | 2/6 |
+
+The 72 runs use 12 distinct seed IDs. The first two rows reuse seeds. The last changes seeds, learning rate and duration together. In that last row one seed gained 13.66 percentage points over eight. Removing that pair changes the mean difference from +1.08 to −1.43 points. At 1,200 steps the uncorrected mix has the highest mean. A mathematical guarantee for the raw update does not rank trained policies. These runs use one synthetic arithmetic task, a small feed-forward network and shared forward passes. Of 2,000 test pairs, 1,555 have their reversed pair in the training pool. The [subgroup check](experiment/README.md#paired-replay-and-split-diagnostic) reports both subsets.
+
 ## Reproduce
 
-From this directory, use Python 3.10 or later. The first five commands use only the standard library. Run without optimization so assertions are enabled. Python 3.13.7 was used for the reference logs.
+From this directory, use Python 3.10 or later. The following commands use only the standard library. Run without optimization so assertions are enabled. Python 3.13.7 was used for the offline checks. The optional [training protocol](experiment/README.md) lists the separate PyTorch environment.
 
 ~~~sh
 python -B recipe.py 100 0.1 --cell 90 45
@@ -35,6 +51,7 @@ python -B recipe.py 100 0.1 --a 0.5 --cell 100 41
 python -B check.py
 python -B stress.py
 python -B quota.py
+python -B experiment/analyze.py --compare experiment/replay.csv
 ~~~
 
 - The evaluator returns the short size and its probability. Select that branch with that probability, otherwise use G. For a mixed cell return half its weight times the class contrast. Average over prompts equally. Table construction can use integer binomial coefficients and up to G−N+1 terms per full cell. Do not evaluate very large sizes without budgeting for big integers. The floating evaluator does not enforce exact real arithmetic.
@@ -45,6 +62,6 @@ python -B quota.py
 
 ## Use and attribution
 
-Research draft v1, December 2026. Work developed with substantial AI assistance from OpenAI Codex. It has not undergone independent peer review. Reuse the project title, version, original source URL when available, applicable notices and an indication of changes. Cite the earlier work directly for its results.
+Repository v1.1, December 2026. The [original research draft v1](https://github.com/Myles-Li/grpo-rollout-limits/tree/c09045acdec8b2d35429ce6429b9efdf389bb50f) predates the separate training supplement. Work developed with substantial AI assistance from OpenAI Codex. It has not undergone independent peer review. Reuse the project title, version, original source URL when available, applicable notices and an indication of changes. Cite the earlier work directly for its results.
 
 Original Python and Lean source files are under [MIT](LICENSE). The paper, original documentation and explanatory tables are under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See [NOTICE](NOTICE.md) for scope and exceptions, including third-party fonts and dependencies.
