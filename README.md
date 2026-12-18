@@ -60,6 +60,12 @@ python -B experiment/analyze.py --compare experiment/replay.csv
 - [Budget examples](quota.txt) verify the exact prefix variance identity. Section 14.1 uses the classical unbiasedness property of [sum-quota sampling](https://web.stanford.edu/~glynn/papers/1990/GH90.pdf). With iid groups and a budget of at least G, preassign sizes and stop before the first group that would overflow. No skipping or replacing is allowed. The two-group formula accounts for the dependence between sample count and updates.
 - See [verification notes](VERIFY.md) for the [Lean declarations](Limits.lean), [axioms](lean.txt), hypotheses, unchecked steps, portable commands and the PDF build. [Paper source](paper.txt) uses the small typesetting format in [build.py](build.py). The archive digest list is in [SHA256SUMS](SHA256SUMS).
 
+## Lean proofs
+
+> *I need someone to Lean on*
+
+[Limits.lean](Limits.lean) takes several probability identities as hypotheses. One useful next step is to derive them from independent draws of binary rewards. The [guide to the proof](VERIFY.md#reading-strictceiling) spells out the required distributions.
+
 ## Use and attribution
 
 Repository v1.1, December 2026. The [original research draft v1](https://github.com/Myles-Li/grpo-rollout-limits/tree/c09045acdec8b2d35429ce6429b9efdf389bb50f) predates the separate training supplement. Work developed with substantial AI assistance from OpenAI Codex. It has not undergone independent peer review. Reuse the project title, version, original source URL when available, applicable notices and an indication of changes. Cite the earlier work directly for its results.
