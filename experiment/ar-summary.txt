@@ -1,0 +1,97 @@
+cert 8 [(7, '3/8')] cap+ 0 cost 61/8 saved 3/64 depths 1 0
+cert 64 [(56, '1/4')] cap+ 0 cost 62 saved 1/32 depths 1 0
+max full-count residual float 1.11e-16
+max full-count residual f32 1.46e-08
+
+ar split 21213 seeds 301-306 runs 48 timed seconds 206.9213
+lr 0.004   mean prob% by update, other summaries at update 800
+method       200     400     600     800   greedy%  no_rev%  mean_TV  median_s
+full       1.210   4.190   9.710  15.305  15.600  15.334   0.3249    4.3679
+short      1.002   3.641   8.890  14.960  15.308  15.222   0.2700    4.3668
+mix        1.229   4.696   8.954  13.553  13.900  13.796   0.2869    4.4446
+repair     1.143   4.955  12.202  16.425  16.700  16.978   0.2938    4.2945
+repair minus full (percentage points in seed order)
+prob -1.9719 +1.2409 +1.7299 -0.9714 +9.5900 -2.9022
+mean +1.1192 median +0.1347 sd 4.5219 wins 3/6 ties 0 t95 [-3.6263,+5.8647] omit-one [-0.5749,+1.9235]
+no_reverse -0.3373 +3.0509 +2.7773 -0.4411 +8.8277 -4.0140
+mean +1.6439 median +1.2200 sd 4.3625 wins 3/6 ties 0 t95 [-2.9342,+6.2221] omit-one [+0.2072,+2.7755]
+greedy -2.1500 +1.6000 +1.7000 -1.0500 +9.7000 -3.2000
+mean +1.1000 median +0.2750 sd 4.6528 wins 3/6 ties 0 t95 [-3.7829,+5.9829] omit-one [-0.6200,+1.9600]
+mean prob gaps at 200/400/600/800 -0.0670 +0.7658 +2.4910 +1.1192
+median paired time ratio 1.0200 median paired seconds difference +0.0866 faster 2 of 6
+repair minus short (percentage points in seed order)
+prob -0.1407 -1.5612 -1.3396 +3.3655 +12.1837 -3.7213
+mean +1.4644 median -0.7402 sd 5.7446 wins 2/6 ties 0 t95 [-4.5642,+7.4930] omit-one [-0.6795,+2.5015]
+no_reverse -0.0133 -0.0284 -0.9637 +0.3728 +12.7794 -1.6109
+mean +1.7560 median -0.0209 sd 5.4493 wins 2/6 ties 0 t95 [-3.9627,+7.4747] omit-one [-0.4487,+2.4294]
+greedy -0.6000 -1.3000 -1.2500 +3.0000 +12.3000 -3.8000
+mean +1.3917 median -0.9250 sd 5.7745 wins 2/6 ties 0 t95 [-4.6683,+7.4516] omit-one [-0.7900,+2.4300]
+mean prob gaps at 200/400/600/800 +0.1415 +1.3141 +3.3116 +1.4644
+median paired time ratio 0.9935 median paired seconds difference -0.0283 faster 4 of 6
+repair minus mix (percentage points in seed order)
+prob +7.5160 -2.5368 +1.5098 +2.9226 +9.6792 -1.8599
+mean +2.8718 median +2.2162 sd 4.9276 wins 4/6 ties 0 t95 [-2.2994,+8.0431] omit-one [+1.5104,+3.9535]
+no_reverse +10.9661 -0.5094 +2.5049 +3.0185 +8.0824 -4.9701
+mean +3.1821 median +2.7617 sd 5.7476 wins 4/6 ties 0 t95 [-2.8497,+9.2138] omit-one [+1.6252,+4.8125]
+greedy +7.6500 -2.4000 +1.6000 +2.9000 +9.4500 -2.4000
+mean +2.8000 median +2.2500 sd 4.9654 wins 4/6 ties 0 t95 [-2.4108,+8.0108] omit-one [+1.4700,+3.8400]
+mean prob gaps at 200/400/600/800 -0.0861 +0.2596 +3.2478 +2.8718
+median paired time ratio 0.9674 median paired seconds difference -0.1525 faster 5 of 6
+lr 0.008   mean prob% by update, other summaries at update 800
+method       200     400     600     800   greedy%  no_rev%  mean_TV  median_s
+full       2.024   5.771  13.876  17.611  17.633  16.769   0.2037    4.3510
+short      2.154   7.563  14.071  16.913  16.967  15.758   0.1846    4.2259
+mix        1.929   9.459  17.078  19.321  19.400  19.060   0.1783    4.1378
+repair     2.194  12.823  21.564  25.268  25.367  25.987   0.1324    4.1915
+repair minus full (percentage points in seed order)
+prob +15.2245 +12.7594 -1.1902 +9.6513 +1.2717 +8.2292
+mean +7.6577 median +8.9402 sd 6.4289 wins 5/6 ties 0 t95 [+0.9110,+14.4043] omit-one [+6.1443,+9.4272]
+no_reverse +16.2703 +17.0124 +0.7792 +8.1163 +0.9750 +12.1581
+mean +9.2185 median +10.1372 sd 7.2043 wins 6/6 ties 0 t95 [+1.6581,+16.7789] omit-one [+7.6598,+10.9064]
+greedy +15.3500 +12.8000 -1.2000 +9.8500 +1.3500 +8.2500
+mean +7.7333 median +9.0500 sd 6.4650 wins 5/6 ties 0 t95 [+0.9487,+14.5180] omit-one [+6.2100,+9.5200]
+mean prob gaps at 200/400/600/800 +0.1707 +7.0526 +7.6884 +7.6577
+median paired time ratio 0.9742 median paired seconds difference -0.1119 faster 5 of 6
+repair minus short (percentage points in seed order)
+prob +5.0280 +13.0154 -11.3607 +15.6656 +13.3011 +14.4834
+mean +8.3555 median +13.1583 sd 10.3631 wins 5/6 ties 0 t95 [-2.5199,+19.2308] omit-one [+6.8934,+12.2987]
+no_reverse +5.6016 +18.7261 -12.8608 +13.5159 +16.7663 +19.6258
+mean +10.2292 median +15.1411 sd 12.3983 wins 5/6 ties 0 t95 [-2.7821,+23.2404] omit-one [+8.3498,+14.8471]
+greedy +5.0500 +13.1500 -11.3500 +15.6500 +13.4000 +14.5000
+mean +8.4000 median +13.2750 sd 10.3790 wins 5/6 ties 0 t95 [-2.4921,+19.2921] omit-one [+6.9500,+12.3500]
+mean prob gaps at 200/400/600/800 +0.0403 +5.2607 +7.4926 +8.3555
+median paired time ratio 0.9863 median paired seconds difference -0.0605 faster 3 of 6
+repair minus mix (percentage points in seed order)
+prob +20.9950 -0.3566 -3.1822 +5.3841 +4.7968 +8.0469
+mean +5.9473 median +5.0904 sd 8.4329 wins 4/6 ties 0 t95 [-2.9025,+14.7971] omit-one [+2.9378,+7.7732]
+no_reverse +20.8373 +3.2755 -5.4965 +5.2137 +5.4575 +12.2729
+mean +6.9267 median +5.3356 sd 8.8864 wins 5/6 ties 0 t95 [-2.3990,+16.2525] omit-one [+4.1446,+9.4114]
+greedy +21.0000 -0.3500 -3.3000 +5.5500 +4.8500 +8.0500
+mean +5.9667 median +5.2000 sd 8.4562 wins 4/6 ties 0 t95 [-2.9075,+14.8409] omit-one [+2.9600,+7.8200]
+mean prob gaps at 200/400/600/800 +0.2655 +3.3645 +4.4865 +5.9473
+median paired time ratio 1.0094 median paired seconds difference +0.0392 faster 2 of 6
+
+confirm split 48027 seeds 501-512 runs 36 timed seconds 158.1483
+lr 0.008   mean prob% by update, other summaries at update 800
+method       200     400     600     800   greedy%  no_rev%  mean_TV  median_s
+full       2.286   7.581  15.110  20.900  21.050  20.861   0.1902    4.3015
+mix        1.967   7.782  13.301  17.376  17.442  16.920   0.1735    4.2379
+repair     2.016   8.913  16.173  20.484  20.588  19.660   0.2105    4.2505
+repair minus full (percentage points in seed order)
+prob +6.5202 +3.8363 -2.0673 +15.6831 +5.3784 -6.8307 -23.3262 -5.6998 -1.2931 +22.0680 -6.8613 -12.4092
+mean -0.4168 median -1.6802 sd 12.2374 wins 5/12 ties 0 t95 [-8.1921,+7.3585] omit-one [-2.4609,+1.6659]
+no_reverse +0.2446 -0.0830 +3.7256 +18.2351 +1.9959 -5.0924 -20.5194 -9.1522 -4.5228 +21.8770 -6.8177 -14.3020
+mean -1.2009 median -2.3029 sd 12.1130 wins 5/12 ties 0 t95 [-8.8972,+6.4953] omit-one [-3.2989,+0.5553]
+greedy +6.3500 +3.9000 -2.2500 +15.5000 +5.4500 -6.9000 -23.3500 -5.7000 -1.2500 +22.1500 -7.0000 -12.4500
+mean -0.4625 median -1.7500 sd 12.2456 wins 5/12 ties 0 t95 [-8.2430,+7.3180] omit-one [-2.5182,+1.6182]
+mean prob gaps at 200/400/600/800 -0.2698 +1.3329 +1.0632 -0.4168
+median paired time ratio 0.9714 median paired seconds difference -0.1205 faster 9 of 12
+repair minus mix (percentage points in seed order)
+prob +6.6406 -0.0982 +0.6711 +18.4877 +1.6919 -11.9230 -10.1456 -1.7032 +3.4102 +5.5229 +28.4836 -3.7419
+mean +3.1080 median +1.1815 sd 11.2361 wins 7/12 ties 0 t95 [-4.0311,+10.2471] omit-one [+0.8011,+4.4745]
+no_reverse +1.7057 -2.3699 -0.8776 +21.3917 -0.6054 -10.4337 -5.2125 -2.9940 +2.0872 +6.3844 +27.6465 -3.8519
+mean +2.7392 median -0.7415 sd 11.0639 wins 5/12 ties 0 t95 [-4.2904,+9.7689] omit-one [+0.4749,+3.9368]
+greedy +6.6000 -0.1500 +0.7500 +18.5000 +1.7000 -11.9500 -10.1000 -1.7000 +3.7000 +5.6000 +28.5500 -3.7500
+mean +3.1458 median +1.2250 sd 11.2510 wins 7/12 ties 0 t95 [-4.0027,+10.2944] omit-one [+0.8364,+4.5182]
+mean prob gaps at 200/400/600/800 +0.0489 +1.1314 +2.8727 +3.1080
+median paired time ratio 0.9720 median paired seconds difference -0.1202 faster 7 of 12

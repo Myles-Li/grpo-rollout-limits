@@ -50,6 +50,15 @@ The 46 declarations above are unchanged. Independently run `lean -j1 --stdin < e
 
 [Experiment notes](experiment/README.md) distinguish the original 72 runs, the regeneration of their statistical summaries and the paired replays. The archived CSV checks have no training dependency.
 
+## Two-token policy
+
+Run `lean -j1 --stdin < experiment/Sequence.lean` in the same environment. [Sequence.lean](experiment/Sequence.lean) contains four finite identities in the AnswerPair namespace. [The log](experiment/sequence-lean.txt) lists only propext, Classical.choice and Quot.sound. These checks are separate from the 46 paper declarations and five batch declarations.
+
+- `total` sums the product of normalized first-symbol and conditional second-symbol rows over arbitrary finite alphabets. `correct` picks the single target cell with a binary reward.
+- `centered` assumes zero mean first score and zero conditional mean second score in each row. It proves zero mean for their sum under the joint weights. `failure` then computes the unnormalized score on all wrong sequences as the negative of the correct cell contribution. It uses no division by a possibly empty class.
+
+The algebra is over real numbers. Interpreting normalized rows as probabilities also requires nonnegativity. Differentiating the log probabilities, justifying the input centering conditions, and verifying sampling, numerical training or the statistical intervals are outside these declarations. See the [two-token protocol and reproduction commands](experiment/autoregressive.md). The original paper predates both supplements. Its revised final page corrects reference [3] and distinguishes the later training evidence. The mathematical text is unchanged.
+
 ## Python and typesetting
 
 The commands in [README](README.md) work from a clean extraction. Certificates use exact integer square root enclosures for radicals. A lower or upper endpoint of an enclosure is a bound on the exact repaired weight. The prescribed short tables in check.py sometimes use the lower endpoint as their actual weight. The certificate checks the sign of the variance difference on the entire interval, with repeated bisection if the initial Bernstein coefficients have mixed signs. Exhausting a subdivision limit would leave the sign undecided. The two negative examples instead have direct lower bounds on the variance ratio at one half. The toy and sampled tables use binary64 and are separate diagnostics.

@@ -316,7 +316,7 @@ Sources
 # References and verification
 = [1] D. Davis and B. Recht. What is the objective of reasoning with reinforcement learning? arXiv 2510.13651 (2025).
 = [2] X. Zhang. Which Way Does the Bias Go? The Implied Objectives of Reward-Dependent Sampling in RLVR. arXiv 2612.14065v2 (2026).
-= [3] H. Zhou, K. Ye, E. Xu, J. Zhu, S. Gong and C. Shi. Demystifying Group Relative Policy Optimization. Its Policy Gradient is a U-Statistic. arXiv 2603.01162 (2026).
+= [3] H. Zhou, K. Ye, E. Xu, J. Zhu, Y. Yang, S. Gong and C. Shi. Demystifying Group Relative Policy Optimization. Its Policy Gradient is a U-Statistic. arXiv 2603.01162v3 (2026).
 = [4] S. Gong, K. Ye, V. Chernozhukov, X. Zhang and C. Shi. U-Statistics-Powered LLM Reasoning. arXiv 2611.33064 (2026).
 = [5] V. Goyal and K. Sigman. On Simulating a Class of Bernstein Polynomials. Author manuscript, Columbia University, www.columbia.edu/~vg2277/simulate_bernstein.pdf.
 = [6] EDGE-Public. Finite moments of nonadaptive Bernoulli factories, an exact approximation criterion. Public manuscript in LUOLINGc325/EDGE-Public, 25 November 2026.
@@ -331,4 +331,4 @@ Sources
 = [15] C. D. Long. Stopping-time moments of Bernoulli factories and Positive polynomial and rational approximation for Bernoulli factories. Hexagon manuscripts 2612.01357v1 and 2612.01365v1 (2026).
 = [16] P. W. Glynn and P. Heidelberger. Bias Properties of Budget Constrained Simulations. Operations Research 38 (1990), 801–814. See also W. K. Kremers, Completeness and Unbiased Estimation for Sum-Quota Sampling (1986), DOI 10.1080/01621459.1986.10478375.
 ## Verification and disclosure
-The research, proofs, exposition and code were developed with substantial AI assistance from OpenAI Codex. This is a research draft without external peer review. The accompanying Lean file verifies selected finite statements, including a strict-cap upper bound under explicit joint-law hypotheses. The full asymptotic proofs and the connection of those laws to the sampling experiment require mathematical review. The program check.py is a separate arithmetic and numerical check. No model training was performed.
+The research, proofs, exposition and code were developed with substantial AI assistance from OpenAI Codex. This is a research draft without external peer review. The file Limits.lean verifies selected finite statements, including a strict-cap upper bound under explicit joint-law hypotheses. The full asymptotic proofs and the connection of those laws to the sampling experiment require mathematical review. The program check.py is a separate arithmetic and numerical check. The original theory draft involved no training. Later repository supplements report small addition policies with independent or sequential digits. They show no reliable gain over eight answers at a fixed answer budget. No language model was trained.

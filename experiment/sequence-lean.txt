@@ -1,0 +1,4 @@
+'AnswerPair.total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AnswerPair.correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AnswerPair.centered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AnswerPair.failure' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,6 +1,8 @@
 # Binary GRPO on two-digit addition
 
-This supplement asks whether preserving the **expected raw update at a fixed policy** gives better held-out answers after many optimizer steps. Across three schedules the corrected mixture does not consistently beat either full groups or the same mixture without correction. The [paper](../paper.pdf) predates this experiment. Its statement about training describes that manuscript.
+**Follow-up.** The [autoregressive experiment](autoregressive.md) generates the second digit conditional on the first. It has separate measurements, split checks and replay commands. The independent-digit study below is unchanged.
+
+This supplement asks whether preserving the **expected raw update at a fixed policy** gives better held-out answers after many optimizer steps. Across three schedules the corrected mixture does not consistently beat either full groups or the same mixture without correction. The [paper](../paper.pdf) predates this experiment. The current disclosure records the subsequent training supplements.
 
 ## Four ways to spend an identical answer budget
 

@@ -4,7 +4,7 @@ When a model tries fewer answers per question, the same budget covers more quest
 
 The [paper](paper.pdf) goes beyond describing the expected binary GRPO update. It gives matching bounds on the number of answers that can be saved by choosing group sizes before seeing any answers. The key constraint is the maximum weight a single group can receive. The bounds cover a frozen policy, independent responses, binary rewards and a sequence-level update using population standard deviation. See [Lean proof coverage](VERIFY.md), the [general construction](recipe.py) and [finite certificates](check.py).
 
-**Training supplement v1.1** — With 3,416 two-digit answers per step, a corrected mixture of seven and eight answers covered 448 prompt draws instead of 427. Across three small-policy schedules this did **not** reliably improve held-out accuracy or training time. The [experiment, paired results and replay instructions](experiment/README.md) include the losses as well as the wins. The original mathematical manuscript is unchanged. The CUDA replay matched all 576 checkpoint values. It reused the same seeds and test set.
+**Training update v1.2.** With 3,416 answers per step, a corrected mix of seven and eight answers lets a small model try 448 prompt draws instead of 427. Does it learn more? In [two-digit autoregressive addition](experiment/autoregressive.md), a promising 7.66 percentage point lead over full groups at learning rate 0.008 disappeared on follow-up. With a different split and twelve new seeds, the corrected mix scored **20.48% vs 20.90%** on one sampled answer, winning five pairs. The mathematical results are unchanged. The revised last page corrects reference [3] and distinguishes the later experiments. The training data show no reliable advantage in accuracy or speed.
 
 ## What changes the answer?
 
@@ -31,7 +31,23 @@ At infinity both terms containing L vanish. Only the last term is lost if just o
 
 For the **G=64 certificate**, a quarter of groups use 56 answers and the rest use 64. With the supplied weights and a 10% variance-cost allowance the expected count is 62, a 3.125% reduction per prompt. This is a feasible finite example, with no wall-clock implication.
 
-The **G=8 training test** uses a different certificate. Each step has 168 seven-answer and 280 eight-answer groups in the two mixed arms. Their only difference is the weights. The other arms use eight or seven answers throughout. The table gives final mean probability of getting both digits right on a single draw, averaged over the same six seeds within each row.
+The **G=8 training experiments** use a different certificate. Each step has 168 seven-answer and 280 eight-answer groups in the two mixed arms. Their only difference is the weights. The other arms use eight or seven answers throughout.
+
+### Two digits generated in sequence
+
+In [84 autoregressive runs](experiment/autoregressive.md), the sampled tens digit affects the units digit. All runs used 800 steps. The first two rows share six seeds. The follow-up kept the rate with the larger observed lead and changed both the data split and training seeds. The table shows mean probabilities of getting both digits right on one draw.
+
+| Stage | Learning rate | Eight | Seven | Mixed | Corrected mix | Corrected beats eight |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Initial | 0.004 | 15.305% | 14.960% | 13.553% | 16.425% | 3/6 |
+| Initial | 0.008 | 17.611% | 16.913% | 19.321% | 25.268% | 5/6 |
+| Follow-up | 0.008 | 20.900% | — | 17.376% | 20.484% | 5/12 |
+
+Changing just the weights gave a mean gain of 3.11 points over the uncorrected mix in the follow-up, with 7/12 wins. Both comparisons have [wide paired intervals](experiment/autoregressive.md#how-much-the-result-moves). Among the 423 follow-up test inputs with neither operand order in the training pool, the corrected mix again beat eight in 5/12 pairs. The two splits overlap and use the same arithmetic task.
+
+### Earlier experiment with independent digits
+
+The [original training supplement](experiment/README.md) includes a same-seed CUDA replay matching all 576 checkpoint values from that earlier experiment. The table gives final mean probability of getting both digits right on a single draw, averaged over the same six seeds within each row.
 
 | Steps | Learning rate | Eight | Seven | Mixed | Corrected mix | Corrected beats eight |
 | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -52,6 +68,7 @@ python -B check.py
 python -B stress.py
 python -B quota.py
 python -B experiment/analyze.py --compare experiment/replay.csv
+python -B experiment/ar_analyze.py
 ~~~
 
 - The evaluator returns the short size and its probability. Select that branch with that probability, otherwise use G. For a mixed cell return half its weight times the class contrast. Average over prompts equally. Table construction can use integer binomial coefficients and up to G−N+1 terms per full cell. Do not evaluate very large sizes without budgeting for big integers. The floating evaluator does not enforce exact real arithmetic.
@@ -64,10 +81,10 @@ python -B experiment/analyze.py --compare experiment/replay.csv
 
 > *I need someone to Lean on*
 
-[Limits.lean](Limits.lean) takes several probability identities as hypotheses. One useful next step is to derive them from independent draws of binary rewards. The [guide to the proof](VERIFY.md#reading-strictceiling) spells out the required distributions.
+[Limits.lean](Limits.lean) takes several probability identities as hypotheses. One useful next step is to derive them from independent draws of binary rewards. The [two-token checks](experiment/Sequence.lean) cover probabilities and centered scores for finite conditional distributions. The [guide to the proof](VERIFY.md#reading-strictceiling) spells out the required distributions.
 
 ## Use and attribution
 
-Repository v1.1, December 2026. The [original research draft v1](https://github.com/Myles-Li/grpo-rollout-limits/tree/c09045acdec8b2d35429ce6429b9efdf389bb50f) predates the separate training supplement. Work developed with substantial AI assistance from OpenAI Codex. It has not undergone independent peer review. Reuse the project title, version, original source URL when available, applicable notices and an indication of changes. Cite the earlier work directly for its results.
+Repository v1.2, December 2026. The [original research draft v1](https://github.com/Myles-Li/grpo-rollout-limits/tree/c09045acdec8b2d35429ce6429b9efdf389bb50f) predates the separate training supplement. Work developed with substantial AI assistance from OpenAI Codex. It has not undergone independent peer review. Reuse the project title, version, original source URL when available, applicable notices and an indication of changes. Cite the earlier work directly for its results.
 
 Original Python and Lean source files are under [MIT](LICENSE). The paper, original documentation and explanatory tables are under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See [NOTICE](NOTICE.md) for scope and exceptions, including third-party fonts and dependencies.
