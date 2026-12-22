@@ -1,0 +1,9 @@
+p 0 E X 0 Var X 0
+p 1/101 E X -127923385/10510100501 Var X 847908828946033018033/83509432681087060956756
+p 1/2 E X -17/40 Var X 88741/302400
+p 4/5 E X -4591/15625 Var X 36162004939/184570312500
+p 1 E X 0 Var X 0
+p-dependent full probability 1/2 7/11
+p-dependent full probability 1/4 29/49
+G=4 oracle: exact target at six rates, five distinct size laws
+negative controls: duplicated labels, shared scores, stopping, p-dependent mixture

@@ -21,7 +21,7 @@ for name, suff in [("Text",""), ("Heavy","Bol"), ("Slant","Italic")]:
 pdfmetrics.registerFontFamily("Text",normal="Text",bold="Heavy",italic="Slant")
 ink,teal,gray = "#142238","#006962","#476174"
 title = "How many rollouts can a standardized binary update spare?"
-os.environ["SOURCE_DATE_EPOCH"] = "1797692400"
+os.environ["SOURCE_DATE_EPOCH"] = "1797865200"
 out = Canvas(str(root/"paper.pdf"),pagesize=(595,842),invariant=1)
 out.setTitle(title)
 out.setAuthor("")
